@@ -30,7 +30,8 @@ export default async function handler(req, res) {
       return send(res, 200, { url: session.url });
     }
     const interval = req.body?.interval === 'year' ? 'year' : 'month';
-    const priceId = PLANS[req.body?.plan]?.prices?.[interval];
+    const chosen = PLANS[req.body?.plan];
+    const priceId = chosen && !chosen.legacy ? chosen.prices?.[interval] : null; // legacy plans are for existing subscribers only
     if (!priceId) return send(res, 400, { error: 'That plan is not available.' });
     if (active) return send(res, 409, { error: 'You already have a subscription. Use Manage billing to change it.' });
     const session = await stripe.checkout.sessions.create({
