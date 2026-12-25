@@ -1,4 +1,4 @@
-import { PLANS, COSTS } from '../lib/plans.js';
+import { PLANS, costsFor, videoAllowance } from '../lib/plans.js';
 import { maybeRefill } from '../lib/credits.js';
 import { admin, authUser, send } from '../lib/server.js';
 
@@ -16,6 +16,6 @@ export default async function handler(req, res) {
   send(res, 200, {
     email: user.email, plan: key, planName: plan.name, status: p?.subscription_status || 'none',
     credits: p?.credits ?? 0, creditsMax: plan.credits, interval: p?.billing_interval || null,
-    detail: plan.detail, renews: p?.current_period_end || null, refreshes, costs: COSTS, hasBilling: !!p?.stripe_customer_id,
+    detail: plan.detail, renews: p?.current_period_end || null, refreshes, costs: costsFor(key), legacy: !!plan.legacy && key !== 'free', videos30: videoAllowance(plan.credits), hasBilling: !!p?.stripe_customer_id,
   });
 }
