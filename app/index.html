@@ -85,7 +85,7 @@ a.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 1
     audio: ['Dialogue Only', 'Voiceover', 'No Dialogue', 'Dialogue With Music'],
     detail: ['standard', 'detailed', 'advanced']
   };
-  var form = { idea: '', style: 'Cinematic', duration: 30, custom: false, aspect: '9:16', mood: 'Dramatic', audio: 'Dialogue With Music', detail: 'standard', generator: 'Higgsfield' };
+  var form = { idea: (function () { try { return (localStorage.getItem('evidix_idea') || '').slice(0, 2000); } catch (e) { return ''; } })(), style: 'Cinematic', duration: 30, custom: false, aspect: '9:16', mood: 'Dramatic', audio: 'Dialogue With Music', detail: 'standard', generator: 'Higgsfield' };
 
   /* ---------- API ---------- */
   function token() { return sb.auth.getSession().then(function (r) { return r.data.session && r.data.session.access_token; }); }
@@ -213,7 +213,7 @@ a.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 1
     if (form.duration < 5 || form.duration > 60) { err.textContent = 'Duration must be between 5 and 60 seconds.'; return; }
     err.textContent = ''; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Building your plan (this takes 1-2 minutes, please keep this page open)...';
     api('generate', { settings: { idea: form.idea.trim(), style: form.style, duration: form.duration, aspect: form.aspect, mood: form.mood, audio: form.audio, detail: form.detail, generator: 'Higgsfield' } })
-      .then(function (r) { form.idea = ''; return refreshMe().then(function () { location.hash = '#/project/' + r.projectId; }); })
+      .then(function (r) { form.idea = ''; try { localStorage.removeItem('evidix_idea'); } catch (e) {} return refreshMe().then(function () { location.hash = '#/project/' + r.projectId; }); })
       .catch(function (e) { btn.disabled = false; btn.textContent = 'Generate My Video Plan · ' + C().plan + ' credits'; err.textContent = e.message; if (e.status === 429 || e.status === 402) refreshMe(); });
   }
 
