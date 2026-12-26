@@ -31,6 +31,7 @@ export default async function handler(req, res) {
       const patch = { status: s.status, updated_at: new Date().toISOString() };
       if (s.status === 'completed') patch.video_url = s.videoUrl;
       if (['failed', 'nsfw', 'canceled'].includes(s.status)) patch.error = s.status === 'nsfw' ? 'This was blocked by the content filter.' : 'The render failed.';
+      if (['failed', 'nsfw', 'canceled'].includes(s.status)) console.error('[render provider failure]', s.status, JSON.stringify(s.raw || {}).replace(/Key [\w:-]+/g, '').slice(0, 900));
       const { data: upd } = await db.from('renders').update(patch).eq('id', row.id).select('*').single();
       const cur = upd || { ...row, ...patch };
       if (TERMINAL.includes(s.status)) await markUsage(db, 'render', row.id, { ok: s.status === 'completed', meta: { status: s.status, provider_reported: costFields(s.raw) } });
