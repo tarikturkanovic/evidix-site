@@ -30,7 +30,10 @@ export default async function handler(req, res) {
       const s = await getStatus(row.request_id);
       const patch = { status: s.status, updated_at: new Date().toISOString() };
       if (s.status === 'completed') patch.video_url = s.videoUrl;
-      if (['failed', 'nsfw', 'canceled'].includes(s.status)) patch.error = s.status === 'nsfw' ? 'This was blocked by the content filter.' : 'The render failed.';
+      const providerMsg = String(s.raw?.error || s.raw?.message || '');
+      const outOfFunds = /credit balance|insufficient|top up|out of credits/i.test(providerMsg);
+      if (['failed', 'nsfw', 'canceled'].includes(s.status)) patch.error = s.status === 'nsfw' ? 'This was blocked by the content filter.' : outOfFunds ? 'Rendering is temporarily unavailable. You were not charged. Please try again later.' : 'The render failed.';
+      if (outOfFunds) console.error('[ALERT] Higgsfield balance is too low: top up the Higgsfield account so customer renders can run.');
       if (['failed', 'nsfw', 'canceled'].includes(s.status)) console.error('[render provider failure]', s.status, JSON.stringify(s.raw || {}).replace(/Key [\w:-]+/g, '').slice(0, 900));
       const { data: upd } = await db.from('renders').update(patch).eq('id', row.id).select('*').single();
       const cur = upd || { ...row, ...patch };
