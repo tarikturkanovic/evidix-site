@@ -319,7 +319,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 30%,#C7D8FF 100%);-webkit-backgroun
 .hat{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .lg{position:relative;display:inline-flex}
 .lg .hat{width:30px;height:25px;left:-11px;top:-17px;transform:rotate(-18deg)}
-h1 .tw{position:relative;display:inline-block}
+h1 .tw{position:relative;display:inline-block;color:#fff;-webkit-text-fill-color:#fff;background:none;-webkit-background-clip:border-box;background-clip:border-box}
 h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16deg)}
 #top>header.topnav{position:sticky;overflow:visible}
 #top>header.topnav::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 10px);height:20px;pointer-events:none;z-index:1;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='20' viewBox='0 0 160 20'><path d='M0 0H160V8C150 15 138 15 128 9C116 3 104 4 92 10C80 16 68 15 58 9C46 3 34 4 22 10C14 14 6 14 0 9Z' fill='%23ffffff'/></svg>") 0 0/160px 20px repeat-x;filter:drop-shadow(0 3px 8px rgba(190,215,255,.55))}
@@ -347,6 +347,22 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
 .vc:hover .go2{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .sidev .vc{pointer-events:auto}
 @media (hover:none){.vc .go2{display:none}}
+
+@media (max-width:1259px){
+.hero{padding-top:214px!important}
+.hero>.sidev{display:block;position:absolute!important;left:0;right:0;top:8px;height:200px;margin:0;width:auto;pointer-events:none;z-index:0}
+.sidev .vc{width:104px;pointer-events:auto}
+.sidev .s1{left:-16px;top:0;transform:rotate(-8deg)}
+.sidev .s2{left:calc(50% - 52px);top:-8px;transform:rotate(0deg);z-index:3}
+.sidev .s3{right:-16px;top:0;transform:rotate(8deg)}
+.sidev .s4{display:none}
+.sidev .vc .tag{display:none}
+.sidev .vc .rec{top:7px;left:7px;font-size:8px;padding:3px 7px}
+}
+@media (min-width:700px) and (max-width:1259px){.hero>.sidev{height:260px}.sidev .vc{width:150px}.sidev .s2{left:calc(50% - 75px)}.hero{padding-top:280px!important}}
+
+@media (max-width:820px){.brand2{font-size:21px;white-space:nowrap;gap:8px}.brand2 img{width:26px;height:26px}.login2{font-size:16px;white-space:nowrap}.rt{gap:12px}.rt .btn{white-space:nowrap;padding:0 16px;min-height:42px;font-size:15px}.nav2{padding-top:12px;padding-bottom:22px;gap:8px}}
+@media (max-width:400px){.brand2{font-size:19px}.rt .btn{padding:0 13px;font-size:14px}.login2{font-size:15px}.rt{gap:9px}}
 </style>
 </head>
 <body>
@@ -779,10 +795,10 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
       var pick = [3, 5, 4, 1], out = '';
       pick.forEach(function (fi, k) {
         var f = FR[fi], src = SIDE_CLIPS[k];
-        var inner = src ? '<video src="' + src + '" autoplay muted loop playsinline preload="metadata"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
+        var inner = src ? '<video src="' + src + '" poster="' + src.replace('.mp4', '.jpg') + '" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
         out += '<a class="vc s' + (k + 1) + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + f[0] + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
       });
-      sv.innerHTML = out; sv.querySelectorAll('video').forEach(function (v) { v.playbackRate = 1.25; });
+      sv.innerHTML = out; sv.querySelectorAll('video').forEach(function (v) { v.muted = true; v.playbackRate = 1.25; var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); });
     })();
 
     /* Floating video trio. To use real clips, list them here, e.g. ['/clips/sprint.mp4','/clips/street.mp4','/clips/idea.mp4']. Empty slots show animated illustrations. */
@@ -792,10 +808,10 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
       var pick = [0, 1, 2], cls = ['c1', 'c2', 'c3'], out = '';
       pick.forEach(function (fi, k) {
         var f = FR[fi], src = HERO_CLIPS[k];
-        var inner = src ? '<video src="' + src + '" autoplay muted loop playsinline preload="metadata"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
+        var inner = src ? '<video src="' + src + '" poster="' + src.replace('.mp4', '.jpg') + '" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
         out += '<a class="vc ' + cls[k] + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + f[0] + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
       });
-      vs.innerHTML = out; vs.querySelectorAll('video').forEach(function (v) { v.playbackRate = 1.25; });
+      vs.innerHTML = out; vs.querySelectorAll('video').forEach(function (v) { v.muted = true; v.playbackRate = 1.25; var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); });
     })();
 
 
