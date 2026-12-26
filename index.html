@@ -14,7 +14,7 @@
 <meta property="og:description" content="Turn any idea into a cinematic AI video production plan: storyboard, characters, dialogue and optimized prompts.">
 <meta property="og:url" content="https://evidixai.com/">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#050913;--ink:#EFF5FF;--blue:#3B82F6;--blue-d:#93C5FD;--panel:#0A1224;--line:#1B2742;--line2:#2A4170;--muted:#9FB0CC;--sample-bg:rgba(251,191,36,.12);--sample-line:rgba(251,191,36,.35);--sample-ink:#FCD34D}
 *{box-sizing:border-box}
@@ -94,7 +94,7 @@ details p{margin:0 0 20px;max-width:680px;color:var(--muted);line-height:1.6}
 :root{color-scheme:dark}
 body{overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 600px at 15% -10%,rgba(37,99,235,.35),transparent 60%),radial-gradient(800px 600px at 90% 5%,rgba(14,165,233,.18),transparent 60%),radial-gradient(900px 700px at 50% 110%,rgba(14,165,233,.25),transparent 60%)}
-#top{position:relative;z-index:1}
+#top{position:relative;z-index:1;overflow-x:clip}
 #top>header{position:sticky;top:0;z-index:30;background:rgba(5,9,19,.72);backdrop-filter:blur(14px)}
 h1{background:linear-gradient(180deg,#FFFFFF 25%,#93C5FD 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 h2{background:linear-gradient(180deg,#FFFFFF 30%,#CFE3FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -108,42 +108,311 @@ h2{background:linear-gradient(180deg,#FFFFFF 30%,#CFE3FF 100%);-webkit-backgroun
 .vid span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:14px;font-weight:600;background:linear-gradient(0deg,rgba(5,9,19,.9),transparent)}
 @media (max-width:900px){.float{display:none}}
 @media (prefers-reduced-motion:reduce){.float{animation:none}}
+
+/* ===== Landing redesign ===== */
+:root{--violet:#8B5CF6;--pink:#F472B6;--cyan:#22D3EE;--blue:#4F8DFF}
+body::before{background:radial-gradient(900px 650px at 12% -8%,rgba(59,130,246,.45),transparent 60%),radial-gradient(800px 600px at 92% 2%,rgba(139,92,246,.38),transparent 60%),radial-gradient(700px 500px at 60% 38%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 700px at 50% 112%,rgba(244,114,182,.22),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(120,160,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+.btn.pri{background:linear-gradient(135deg,#3B82F6,#7C5CFF 55%,#D946EF);box-shadow:0 12px 34px -10px rgba(124,92,255,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.pri:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 18px 44px -10px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.sec2{border-color:rgba(147,197,253,.35);background:rgba(255,255,255,.06)}
+.btn.sec2:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn.big{min-height:58px;padding:0 34px;font-size:18px;border-radius:14px}
+.tab[aria-pressed="true"],.seg button[aria-pressed="true"]{background:linear-gradient(135deg,#3B82F6,#7C5CFF)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.14);border:1px solid rgba(167,139,250,.35);color:#C4B5FD;font-size:11.5px}
+.chip{background:rgba(124,92,255,.2);color:#C4B5FD}
+.ico{background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(139,92,246,.35));box-shadow:inset 0 0 0 1px rgba(167,139,250,.45)}
+.ico svg{stroke:#E0E7FF}
+.card:hover{border-color:rgba(167,139,250,.55);box-shadow:0 22px 44px -24px rgba(124,92,255,.7)}
+.plan.feat{border-color:#7C5CFF;box-shadow:0 0 0 1px rgba(167,139,250,.6),0 30px 80px -30px rgba(124,92,255,.75)}
+h2{background:linear-gradient(180deg,#FFFFFF 30%,#C7D8FF 100%);-webkit-background-clip:text;background-clip:text}
+.band{background:linear-gradient(180deg,rgba(14,22,48,.9),rgba(12,16,40,.6))}
+
+/* nav */
+.topnav{border-bottom:1px solid rgba(120,160,255,.14)}
+#top>header.topnav{background:rgba(6,10,24,.66)}
+.nav a.l.login{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{padding-top:64px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;gap:56px}
+.hero-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;max-width:920px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#DDD6FE;background:rgba(124,92,255,.16);border:1px solid rgba(167,139,250,.45);box-shadow:0 0 30px -6px rgba(124,92,255,.6)}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(44px,7.4vw,92px);line-height:1;letter-spacing:-.035em}
+.grad{background:linear-gradient(100deg,#60A5FA,#A78BFA 40%,#F472B6 70%,#22D3EE);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.hero-lead{max-width:680px;font-size:clamp(17px,2vw,21px);color:#B8C8E6}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:6px}
+.fine{margin:0;font-size:14px;color:var(--muted)}
+.trust{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:14px;color:#C9D6F0}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li::before{content:"";width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+
+/* product window */
+.frame{position:relative;width:100%;max-width:860px;border-radius:20px;padding:1px;background:linear-gradient(135deg,rgba(96,165,250,.7),rgba(167,139,250,.6),rgba(244,114,182,.5),rgba(34,211,238,.5));box-shadow:0 50px 120px -40px rgba(124,92,255,.65),0 0 0 1px rgba(255,255,255,.04)}
+.frame::before{content:"";position:absolute;inset:-40px;z-index:-1;background:radial-gradient(60% 50% at 50% 50%,rgba(124,92,255,.35),transparent 70%);filter:blur(30px)}
+.frame>*{position:relative}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#0B1226;border-radius:19px 19px 0 0;border-bottom:1px solid rgba(120,160,255,.14)}
+.frame-bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}
+.frame-bar i:nth-child(2){background:#FEBC2E}.frame-bar i:nth-child(3){background:#28C840}
+.frame-bar span{margin-left:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7F93B8}
+.demo-wrap{background:#080E20;border-radius:0 0 19px 19px;padding:18px}
+.demo-wrap>.card{background:transparent;border:0;padding:6px!important;box-shadow:none!important;backdrop-filter:none}
+.demo-wrap>.card:hover{transform:none;box-shadow:none}
+.demo-wrap>p{padding:0 8px 4px}
+.float{border-color:rgba(167,139,250,.55);box-shadow:0 14px 40px -12px rgba(124,92,255,.8)}
+.f1{top:-70px;left:auto;right:28px}.f2{bottom:-20px;right:24px}
+
+
+/* prompt box */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pbox{width:100%;max-width:760px;text-align:left;border-radius:22px;padding:2px;background:linear-gradient(135deg,rgba(96,165,250,.9),rgba(167,139,250,.9),rgba(244,114,182,.8));box-shadow:0 30px 80px -30px rgba(124,92,255,.85),0 0 60px -10px rgba(96,165,250,.35)}
+.pbox>*{position:relative}
+.pbox{display:flex;flex-direction:column}
+.pbox textarea{width:100%;resize:none;border:0;outline:0;background:#0A1024;color:var(--ink);font-family:inherit;font-size:18px;line-height:1.5;padding:20px 22px 12px;border-radius:20px 20px 0 0;min-height:96px}
+.pbox textarea::placeholder{color:#7F93B8}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#0A1024;padding:10px 12px 12px 18px;border-radius:0 0 20px 20px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips span{font-size:12.5px;font-weight:600;color:#C4D4F5;padding:5px 11px;border-radius:999px;background:rgba(124,92,255,.16);border:1px solid rgba(167,139,250,.3)}
+.btn.go{min-height:50px;padding:0 24px;font-size:16px;border-radius:14px;gap:8px}
+.ex{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.ex button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(167,139,250,.4);background:rgba(255,255,255,.05);color:#DCE6FB;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.ex button:hover{background:rgba(124,92,255,.25);transform:translateY(-1px)}
+.how-link{font-size:15px;color:#A9BCE0;font-weight:500}
+.how-link:hover{color:#fff}
+@media (max-width:560px){.pbox textarea{font-size:16px}.pbar{padding-left:12px}.btn.go{width:100%}}
+
+/* marquee */
+.marq{overflow:hidden;border-top:1px solid rgba(120,160,255,.14);border-bottom:1px solid rgba(120,160,255,.14);background:rgba(10,16,38,.6);padding:18px 0;margin-top:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;gap:14px;width:max-content;animation:marq 38s linear infinite}
+.marq-track span{white-space:nowrap;padding:9px 18px;border-radius:999px;font-size:15px;font-weight:600;color:#D6E2FA;background:rgba(124,92,255,.12);border:1px solid rgba(167,139,250,.3)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* tiles */
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tile{position:relative;overflow:hidden;border-radius:20px;padding:26px;min-height:210px;display:flex;flex-direction:column;gap:10px;color:#fff;border:1px solid rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover{transform:translateY(-5px)}
+.tile::after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(6px)}
+.tile svg{position:relative;z-index:1;padding:9px;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2)}
+.tile h3{position:relative;z-index:1;font-size:24px;margin-top:auto;background:none;-webkit-text-fill-color:#fff;color:#fff}
+.tile p{position:relative;z-index:1;margin:0;color:rgba(255,255,255,.86);font-size:15px;line-height:1.5}
+.t1{background:linear-gradient(145deg,#2563EB,#06B6D4);box-shadow:0 24px 50px -28px #0EA5E9}
+.t2{background:linear-gradient(145deg,#6D28D9,#DB2777);box-shadow:0 24px 50px -28px #A855F7}
+.t3{background:linear-gradient(145deg,#DB2777,#F97316);box-shadow:0 24px 50px -28px #F43F5E}
+.t4{background:linear-gradient(145deg,#0891B2,#4F46E5);box-shadow:0 24px 50px -28px #6366F1}
+
+/* steps */
+.step .num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;color:#fff;background:linear-gradient(135deg,#3B82F6,#8B5CF6 60%,#EC4899);box-shadow:0 12px 28px -10px rgba(124,92,255,.9)}
+
+/* closing banner */
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:64px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;background:radial-gradient(700px 320px at 85% 0%,rgba(244,114,182,.55),transparent 60%),radial-gradient(700px 360px at 5% 100%,rgba(34,211,238,.4),transparent 60%),linear-gradient(135deg,#2B4DDB,#6D3FEA 55%,#B83DD0);border:1px solid rgba(255,255,255,.25);box-shadow:0 40px 100px -40px rgba(124,92,255,.9)}
+.cta h2{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.cta-btn{background:#fff;color:#2B2FB5;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.cta-btn:hover{color:#2B2FB5;transform:translateY(-2px);filter:none}
+
+@media (max-width:700px){.hero{padding-top:40px;gap:40px}.demo-wrap{padding:10px}.cta{padding:40px 24px}.f1,.f2{display:none}}
+@media (prefers-reduced-motion:reduce){.grad,.marq-track,.badge .dot{animation:none}}
+
+/* ===== Motion ===== */
+.hero{position:relative}
+.spark{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;overflow:hidden;z-index:0}
+.spark i{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff,rgba(167,139,250,.0) 70%);opacity:0;animation:tw var(--d,6s) ease-in-out var(--l,0s) infinite}
+@keyframes tw{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.9}70%{opacity:.5}100%{opacity:0;transform:translateY(-70px) scale(1.2)}}
+.hero>*:not(.spark):not(.cglow){position:relative;z-index:1}
+.cglow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle,rgba(124,92,255,.28),rgba(59,130,246,.12) 45%,transparent 70%);transition:opacity .4s}
+.hero:hover .cglow{opacity:1}
+.btn.pri{position:relative;overflow:hidden}
+.btn.pri::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#EC4899);box-shadow:0 0 12px rgba(139,92,246,.8)}
+.pbox{animation:glowpulse 5s ease-in-out infinite}
+@keyframes glowpulse{50%{box-shadow:0 30px 90px -26px rgba(167,139,250,1),0 0 90px -6px rgba(96,165,250,.5)}}
+
+/* film reel */
+.reel{overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:8px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.reel-row{display:flex;gap:18px;width:max-content;animation:reelL 28s linear infinite}
+.reel-row.r2{animation-name:reelR;animation-duration:34s}
+.reel:hover .reel-row{animation-play-state:paused}
+@keyframes reelL{to{transform:translateX(-50%)}}
+@keyframes reelR{from{transform:translateX(-50%)}to{transform:none}}
+.fr{position:relative;flex:0 0 auto;width:230px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -28px rgba(0,0,0,.9);transition:transform .3s}
+.fr:hover{transform:translateY(-6px) scale(1.03)}
+.fr svg{position:absolute;inset:0;width:100%;height:100%;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.fr .tag{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#fff;padding:7px 11px;border-radius:12px;background:rgba(5,9,19,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
+.fr .rec{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font:600 11px 'IBM Plex Mono',monospace;color:#fff;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:rgba(5,9,19,.55)}
+.fr .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#F43F5E;animation:blink 1.2s steps(1) infinite}
+.rain{animation:rain .9s linear infinite}
+@keyframes rain{from{transform:translateY(-40px)}to{transform:translateY(300px)}}
+.blinkE{animation:eyes 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes eyes{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.sweepL{animation:sw 3.5s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-90px)}100%{transform:translateX(120px)}}
+.bar{transform-origin:bottom;transform-box:fill-box;animation:bar 2.4s ease-in-out infinite alternate}
+@keyframes bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.beam{transform-origin:120px 112px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{transform-origin:120px 130px;animation:spin 9s linear infinite}
+.twk{animation:tw2 3s ease-in-out infinite}
+@keyframes tw2{50%{opacity:.25}}
+.sun{animation:sunr 8s ease-in-out infinite alternate}
+@keyframes sunr{from{transform:translateY(24px)}to{transform:translateY(-10px)}}
+
+/* pipeline */
+.pipe{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:8px 0 4px}
+.pipe::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:3px;border-radius:3px;background:rgba(120,160,255,.18)}
+.pipe::after{content:"";position:absolute;left:6%;top:34px;height:3px;border-radius:3px;width:0;background:linear-gradient(90deg,#3B82F6,#8B5CF6,#EC4899);box-shadow:0 0 14px rgba(139,92,246,.9);transition:width 2.4s cubic-bezier(.4,0,.2,1)}
+.pipe.run::after{width:88%}
+.pn{position:relative;z-index:1;flex:1 1 120px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-weight:600;font-size:15px;color:var(--muted)}
+.pn b{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0B1226;border:2px solid rgba(120,160,255,.25);color:#7F93B8;transition:all .5s ease var(--dl,0s)}
+.pipe.run .pn b{border-color:#8B5CF6;color:#fff;background:linear-gradient(135deg,#3B82F6,#8B5CF6);box-shadow:0 0 0 6px rgba(139,92,246,.18),0 14px 34px -10px rgba(139,92,246,.9)}
+.pipe.run .pn{color:var(--ink)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+@media (max-width:700px){.pipe::before,.pipe::after{display:none}.fr{width:190px}}
+@media (prefers-reduced-motion:reduce){.pbox,.btn.pri::after,.reel-row,.fr svg,.spark i,.rain,.blinkE,.sweepL,.bar,.beam,.orbit,.twk,.sun{animation:none!important}.pipe.run::after{transition:none}}
+
+/* Floating video trio */
+.vstack{position:relative;display:flex;justify-content:center;align-items:center;width:100%;max-width:760px;height:430px;margin:8px auto -10px}
+.vc{position:absolute;width:218px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 60px -20px rgba(167,139,250,.7);animation:bob 3.4s ease-in-out infinite;display:block;cursor:pointer;transition:scale .2s,box-shadow .2s}
+.vc.c1{left:6%;top:48px;--r:-9deg;transform:rotate(-9deg);z-index:1;animation-delay:-2s}
+.vc.c2{left:50%;margin-left:-109px;top:0;--r:0deg;z-index:3}
+.vc.c3{right:6%;top:64px;--r:9deg;transform:rotate(9deg);z-index:2;animation-delay:-4s}
+.vc video,.vc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc .rec{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font:600 11px 'IBM Plex Mono',monospace;color:#fff;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:rgba(5,9,19,.55)}
+.vc .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#F43F5E;animation:blink 1.2s infinite}
+.vc .tag{position:absolute;left:10px;right:10px;bottom:10px;font-size:12px;font-weight:600;color:#fff;padding:7px 11px;border-radius:12px;background:rgba(5,9,19,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@media (max-width:700px){.vstack{height:290px}.vc{width:138px;border-radius:16px}.vc.c2{margin-left:-69px}.vc.c1{left:0;top:34px}.vc.c3{right:0;top:44px}.vc .tag{font-size:10.5px;padding:5px 8px;left:6px;right:6px;bottom:6px}.vc .rec{top:8px;left:8px;font-size:9px}}
+@media (prefers-reduced-motion:reduce){.vc,.vc .rec::before{animation:none!important}}
+
+/* Nav v2 */
+.nav2{max-width:none!important;width:100%;padding-left:max(24px,env(safe-area-inset-left,0px))!important;padding-right:max(24px,env(safe-area-inset-right,0px))!important;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand2{display:flex;align-items:center;gap:10px;font:700 25px/1 'Sora','Inter',system-ui,sans-serif;letter-spacing:-.02em;color:#fff;justify-self:start}
+.brand2 img{width:30px;height:30px;filter:drop-shadow(0 0 12px rgba(167,139,250,.8))}
+.mid{display:flex;align-items:flex-start;gap:34px}
+.mid a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 17px/1.2 'Sora','Inter',system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 0 18px rgba(196,181,253,.35);padding:6px 2px;transition:color .2s,text-shadow .2s}
+.mid a:hover{color:#E9D5FF;text-shadow:0 0 22px rgba(244,114,182,.7)}
+.mid a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#60A5FA,#C084FC,#F472B6);transform:scaleX(0);transition:transform .25s}
+.mid a:hover::after{transform:scaleX(1)}
+.mid small{font:700 10px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:4px 8px;border-radius:999px;background:linear-gradient(135deg,#7C3AED,#EC4899);box-shadow:0 0 18px -2px rgba(236,72,153,.8);white-space:nowrap}
+.rt{display:flex;align-items:center;gap:18px;justify-self:end}
+.login2{font:600 16px 'Sora','Inter',sans-serif;color:#fff}
+.rt .btn{min-height:44px;padding:0 22px;font:600 15px 'Sora','Inter',sans-serif}
+@media (max-width:980px){.mid{gap:20px}.mid a{font-size:15px}}
+@media (max-width:820px){.nav2{grid-template-columns:auto 1fr}.mid{display:none}.brand2{font-size:22px}}
+
+/* Nav v2.1: truly centered, larger links */
+.nav2{position:relative;display:flex;justify-content:space-between;padding-top:14px;padding-bottom:30px}
+.mid{position:absolute;left:50%;top:calc(50% - 6px);transform:translate(-50%,-50%);gap:46px;align-items:center}
+.mid a{font-size:20px;font-weight:600;padding:6px 2px}
+
+.mid small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:1px}
+.brand2{font-size:27px}
+.login2{font-size:18px}
+.rt .btn{font-size:16px;min-height:46px}
+@media (max-width:1180px){.mid{gap:30px}.mid a{font-size:17.5px}}
+@media (max-width:940px){.mid{display:none}}
+
+/* Snow theme */
+#snow{position:fixed;left:0;top:0;width:100%;height:100%;z-index:25;pointer-events:none}
+.hat{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.lg{position:relative;display:inline-flex}
+.lg .hat{width:30px;height:25px;left:-11px;top:-17px;transform:rotate(-18deg)}
+h1 .tw{position:relative;display:inline-block}
+h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16deg)}
+#top>header.topnav{position:sticky;overflow:visible}
+#top>header.topnav::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 10px);height:20px;pointer-events:none;z-index:1;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='20' viewBox='0 0 160 20'><path d='M0 0H160V8C150 15 138 15 128 9C116 3 104 4 92 10C80 16 68 15 58 9C46 3 34 4 22 10C14 14 6 14 0 9Z' fill='%23ffffff'/></svg>") 0 0/160px 20px repeat-x;filter:drop-shadow(0 3px 8px rgba(190,215,255,.55))}
+#top>header.topnav::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 8px);height:20px;pointer-events:none;z-index:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='230' height='20' viewBox='0 0 230 20'><path d='M0 0H230V6C215 13 200 14 186 8C170 2 156 4 140 10C124 16 108 14 94 8C80 3 64 3 50 9C34 15 16 14 0 7Z' fill='%23EEF4FF'/></svg>") 30px 4px/230px 20px repeat-x;opacity:.85}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+
+.bank{position:relative;z-index:2;width:100%;height:120px;margin-top:-30px;margin-bottom:-60px;pointer-events:none;filter:drop-shadow(0 -6px 22px rgba(190,215,255,.35))}
+.bank svg{display:block;width:100%;height:100%}
+@media (max-width:700px){.bank{height:70px;margin-top:-10px;margin-bottom:-30px}}
+
+/* Side video cards flanking the headline */
+.sidev{display:none}
+@media (min-width:1260px){
+.hero>.sidev{display:block;position:absolute!important;left:50%;width:100vw;margin-left:-50vw;top:40px;height:700px;pointer-events:none;z-index:0}
+.hero-in{position:relative;z-index:2}
+.sidev .vc{width:230px;opacity:.96}
+.sidev .s1{left:-26px;top:40px;transform:rotate(-8deg);animation-delay:-1s}
+.sidev .s2{left:5.5vw;top:370px;width:178px;transform:rotate(6deg);animation-delay:-3.5s}
+.sidev .s3{right:-26px;top:70px;transform:rotate(8deg);animation-delay:-2.2s}
+.sidev .s4{right:5.5vw;top:400px;width:178px;transform:rotate(-6deg);animation-delay:-4.6s}
+}
+
+.vc:hover{scale:1.07;box-shadow:0 44px 90px -26px rgba(0,0,0,.95),0 0 80px -10px rgba(244,114,182,.85);z-index:9}
+.vc .go2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;white-space:nowrap;font:700 14px 'Sora','Inter',sans-serif;color:#fff;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#3B82F6,#A855F7,#EC4899);box-shadow:0 10px 30px rgba(168,85,247,.6);transition:opacity .2s,transform .2s;pointer-events:none}
+.vc:hover .go2{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sidev .vc{pointer-events:auto}
+@media (hover:none){.vc .go2{display:none}}
 </style>
 </head>
 <body>
 <div id="top">
 
 <!-- NAV -->
-<header style="border-bottom:1px solid var(--line)">
-<div class="wrap nav" style="padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
-<a href="#top" style="display:flex;align-items:center;gap:10px;font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-weight:600;font-size:26px;letter-spacing:-.01em">
-<img src="data:image/png;base64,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" alt="" width="26" height="26" style="display:block">
-<span>Evidix AI</span></a>
-<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px">
-<a class="l" href="#how">How it works</a>
-<a class="l" href="#features">Features</a>
-<a class="l" href="#pricing">Pricing</a>
-<a class="l" href="#faq">Questions</a>
-<a class="btn pri" style="min-height:44px;padding:0 22px;font-size:15px" href="/app/">Log in / Sign up</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5468"/><stop offset=".45" stop-color="#D4112F"/><stop offset="1" stop-color="#8A0A22"/></linearGradient>
+<linearGradient id="hShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3A0010" stop-opacity=".45"/></linearGradient>
+<radialGradient id="hFur" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#F1F5FF"/><stop offset="1" stop-color="#C9D5EE"/></radialGradient>
+<symbol id="hatS" viewBox="0 0 90 76">
+<path d="M12 50C12 24 30 6 54 6c10 0 18 4 22 12 3 7 2 15-1 22-2 5-2 9 1 13L18 58z" fill="url(#hRed)"/>
+<path d="M12 50C12 24 30 6 54 6c10 0 18 4 22 12 3 7 2 15-1 22-2 5-2 9 1 13L18 58z" fill="url(#hShade)"/>
+<path d="M26 44C28 28 38 16 52 12" stroke="#FF8A98" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+<path d="M44 40c4-8 4-16 2-24M58 38c3-7 4-13 3-20" stroke="#7A0720" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".45"/>
+<g fill="url(#hFur)"><circle cx="14" cy="55" r="9"/><circle cx="24" cy="58" r="9.5"/><circle cx="35" cy="59" r="10"/><circle cx="46" cy="59" r="10"/><circle cx="57" cy="59" r="10"/><circle cx="67" cy="58" r="9.5"/><circle cx="77" cy="55" r="8.5"/></g>
+<path d="M10 62c14 7 54 7 70 0" stroke="#AEBBD8" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+<g><circle cx="78" cy="19" r="10" fill="url(#hFur)"/><circle cx="73" cy="14" r="5" fill="#fff"/><circle cx="84" cy="22" r="4.5" fill="#E7EEFF"/><circle cx="72" cy="24" r="4" fill="#F4F7FF"/></g>
+</symbol></defs></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="topnav">
+<div class="wrap nav2">
+<a class="brand2" href="#top"><span class="lg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAANAklEQVR42u1ba3BV13X+9j7nnvvQlXQlXT0ReiEJISGBLYF5mIqnjW1Su06umodDgnEdt6kDCbRTx20u6ridTDweh+nUCXZSatdpOpLdktqxMThIAiye4ikJSQgk9Lzo6nUfuo/z2Ks/RCjJNC5OjIQR6+eeM3P2+s631/r2WusAd+2u3bXpM7eM8l2m6dyBPD2vJQYwQn5JAiYkGcDg9bWZAcA1s2YkAlyZBGAHAzDlAPBpcdxVywHAbItJt8bZcibXStgMOgIuAEB8spwvuGIL37A2Ixjwa1djHJb5VoulAAAqh+rZjAGgpgYCAGKd8bk6nzwCDStXihkCADHOGaH0UEJMhq0oyuUC4CUrqpmYzAQzIQgSkF2aszAuXcpWic1C2uM505WI+HQ4zwDEzLIvLMo1m82SxY4k0wI2+e1nBgMK/vhCbE6RUlE2i0EwA4BUIQRmRhAkgPVmpOXfW6Qs0w0DMVYNEOqavC2eFICJOxwAYmgasCTlmR9eUSjlhH0wNMMnOPeXelocS/5XJt+hALgJbOU7MRmLik1/UupkaBwQExSb4OMsIEVGhh4DEb8mie9MAJ5uGrB0JFlXrZ3HSgcEcMqrD0Sslh6yySBt7BE8hhKgWkxlLJwyANx1JG/4wJq/uJBvWpItKVu7AI9f6gjYtNMiowRAMJmNjfwVnj5pAwS/swAgYsneFstQjG3DwyV8yY88Inq4Dwj2GMdkJzXSbBugcw1ysEqaKL8flTv4VMWCKQHgJJrkrXWZ89bO50/Uc8ZeOywgtQNSvzityfopzCYg5R5BmmwWPLA1M2VHXOa3ey13BACVdSRXrLXFLV5geiacZpr387d1jZ9ginFKDRveyDl0aB0sVRtGmdkMPV4joTzUX6h/K+HEuCXd3W/7TAPgqiEp+lytKf/+lEdTMsxPvLsbBt8nEXVKQC8dxwFnP15MDpCC41gEQpGNMG4yYhX23Z71RV+zXuL2yt1k+WwC4Cb+VhUzWouXr8jITHrho59FTKH9V0C9Z0CeEIMX/3n92T79A+SAoYLA8gU0D+T8bP4CihO+7O0eS1n/b8Nxt2qbtybQ1JDEqphh+UrXktQK5xtj+9oKfGcadWYZY8RkBvsGH+IXlOAQGwQArB/OZJtim0iSnczPiYYNSjFDXleM0MVm/QUW8L+1pNTk3XnG4Z+8Nd62DCAGmnSebx1/AGWOmsE9bxf4jv1QY1ITp/A5A4jhYM4f4xAbhIsk1JCEvc4+1qX9kHVxTvtHDBbV+VCypNfHSbZ7H5D/DknxW37VouTvWhlIzN9J5tuSAe5JFYeflrgcnidyNxpkuOn9egcuHtCYMipTeFCDJVthjmcuUlr5InyIwPUiqHsHw6UdVsT4G9FYVwb/oCoVl8vGylxa+gUn/wuHYHvqxZH6Vu1Hz+cEP/RlToxVr8qNfhpFVPYp5Hh+Ek3Sum8k2KzxKRXjRcpfhoaVx/D+OOA5roM6OcKXNHDJDNuaMTgfXIOD7DTcxK/T2e3mqK4WeDIwnwd9+8Tp19PZaGeUJT4ixy5cj8eftNC310lyfasxuPMYvaEP63u/nh3sGHWMjfzTQwUq2O9fTme/r7Bx17aYNmfGSS+ekO1vD8bkz5ujVI2lSU+1eU32cJ2m05BE8IcIkcsymMrBEi+C4jfilPMoXDUSaquM30oZk2sPqRVM7fx38rUVIBwkoFRD6nye/jjouT+VTLPNDL84pfcdbDJ2Wcf0d4qzR3uL4/3B6pZaHdXV4hYAcE2R0TW+tbSYev1+6Svv5js8Ntu9ednKVxfOYZVtSXLaO/2aIQaYBi+T4ZFkDAEYiEYRiOxCoGcHzpeNwUUSapnxuzIHqpnAGkpiMeG/p3D/JsZSrVyKheHUDSyAvnAl8MUCyTw+LKIdLUbTlTbxZvOZ6AfR5u6rlQlj0ZRveqnW5bqhuvDx7GCfqI3l+rrTnho3Jy/Lcu+yAuX+ZfnsgQ3zJYcfwL4Q0BwCfukFutoBOhnqpAvRPRjofQNHF5y/Bib/f+/8Nx4Nl7+YWcxfA6PHkWTO54mAkQDATEhPZVg8C4if0MKaj+rHQ+xwcEht8lwebb748jYPUGv8wQzIdndZ7HpccqZDmTM7gd2XligtL84ylc5Nl3JKMwAYAj1eEem8SpEOjxhv8eiXGy/pJzqa9V9F/6upEXhwYtIRklALcfOtL2JwgV9nyrILsdKc9GWQsFqyyhXQkadqSiIChhlWKNlZFuY0ASZZG2Ym40hE0/ePqurJiUCge7g/OILa+erNA1C+y6YEs2ZTXPKC+LzEyvQ58UuT063zMgutFpsVUH1Ab19EdPaoqipkn67RR1e9ej3aowdxPPXsb95/abLx+Sr0T973I4ZdkJEAgaobj4yb46lty2NstDZeYSusXC4yS3CkSLpFirGzqwbD1SAwMR70acHgOQxHjooh30EjeKUFcrQfrVXqTTCAGCrrzSmSJV6zWpOjiUlZoTh7IVKUe8yxKE2wS0XWGLN1+CoQ6NYNaYhFGKcg4+jVo6GzpMQ1QkE9drPLN2YLsJsUMb/5LJv7+ni5Pc6y2hzPls5L4PPKkljaQgdZimO5YgZn7SPA+Yva2PFu0dLQqp7u7Q6d1/t9bebgWB8Ubdw3OjiBVpf2f30EdrPnRAbwM1ez/fXE+HRvqmOhNU1ZbrHz+4ciVNZ8wWTSjmnA+FlAGQSsdoDZg4gvOoAs679gl/xLgOlExCarvx/DhhqSUMUMbDhpK6wq/RLp2KwJtljPMknhdKDMCTydApSHgRPNwvdhq3HsTI9xtL09dCx02d+a7en29F5ZFRGfTha44U7+6y3X1nK0tBD+daWCeaXOzHJ5xWiy6XMRL1sj2rtScL7ewEifymKTrIhbDJp1Hywr5RMJaerzgxut+xkDiD7e+bLdtF6JhF4eOBctGhlKQNQiBOaKKCoka0Isw4oudXCkj717zhPek2GMn3m2MuD/pgsqUKKzHQCqbxRIDB8nmNgfUuRwA6y64lUpb2ytzbPCmq9lJH3eCI9vhsefIlojOjRDSNYcLpXGy2WbDCNX0Iu1q+VqIkTZb4uXa87PfnViKy5eeHFk32k5NGZXkbgMLCdLQgkkpqjdjt7wT3UV+xatCV76cON4YEd9iaiuh/i07wifGAy43Xzu3D2xMU95Vye8THsKXyGK+zND4CHS8UVVdbyv6a9FiB79hfYDgBjRDexyEwcA+Qf+b8RuOUlIeEJHypdVVvCPKu45TVgX0bBh9FVbZd/C9e91mGuIJLjd/Pa7DT590lScfpnxvUUJ+EL+c3+0XHmmTYW5YcgwjFQJBU6i1DCk7gZa1b9NaaBrjqOaCXyfSllPWxO9vZOD+4lxWZDlHgWORz3cYt1iHE6vZfV1El5ZSb9TSN0eRqxyd5eleHtXWn516G+qz+m+QySotFXX8G5UNdUR2d7U6wCSJ5kzCQLbHv1vLK0jpH8riqy/jmJeDWHh5bNYcqn0upb4zNQDACx5qdE621aYWB+0b9y+Tv5bRx63/XkD6dQKkM5k9KuP4BXLewCAbeHV6Bf7cbqJIEUE7JkmZkluMSHoUg/mXrgpBXm7VYSOblsWruXdQ1/NnHjzH94TL1zpJP/ybC6TxzD4JQaEpC9df1hnmxC2cdgWaMhdY2Jz5g5YTCObbrXzU9KNLd9FpiKb19nQ49i86D72/IHDMPmPck7cGIEazEeqIDjsbcxrTiM7jPg8XegtI09uL0z7eTUItzq6T0ntff3ODrOnMy1uMMm8VU1Qvjv2VkRlZFLIIq3FXH+IJ8U1CtlQcyskRTkd/En7G33fQVvRxE0rx9u9L7B3S2FUTezxSReCPx7vDNezZFmhsEosGlrBnaalIg/I/hyTywx1sOe8+ElNW1FoKpyf0tZYa3WJ5vj84FVrf+D7COp+yCbGZJRTorzcUQE8m8T4+AX+Wlx5V7MLEHdgc5RR6z97hfVh3oix0fdgk4EYUyElGnOfLQLkNqO9odlf49neEWFs6iZGp3Y+oGGVPn+zM2yyhP6DGyNhYUFWcTKb/aAOHGgW7y9Z0H6ZMZe4oydEGqpqKWmR7SNZHz2BWMnyQAq3D7Rp/kOdkf1HvrMsMtXzwlM/I1TrEgMvZYyYzewIaAKzrBLvu8pPjLUNN0kcdEdPiFx/qcTIZPiOQYxHVYPj7GXtCA40DQsiNtWDYtMCAAkg0WFp55rwejwGeYbCJ4HrZXK68wclAUDt6YuVYq4MevRAnyfSwTBTBiXBCCDWufdhv90qeoJB0d/X2j6ImQMAAPfkQY+Ro12hkNbja1jlA5tJAFwzBWpn2B8+D4C+9z3iM+6XmZBvwhMVhgwA1a21M+mPkUkb8WtXeYgCAIBiF2Hm2DWxU74/C2Uf5E7HiOw0M+Car96LAdgMjumZlJ/WIDhJ9546P0pTx6dDAN21u3bXAAD/A6+L94KlctOmAAAAAElFTkSuQmCC" alt="" width="26" height="26" style="display:block"><svg class="hat" viewBox="0 0 90 76" aria-hidden="true"><use href="#hatS"/></svg></span><span>Evidix AI</span></a>
+<nav class="mid" aria-label="Main">
+<a href="#how">How it works</a>
+<a href="#features">Features</a>
+<a href="#pricing" class="pr">Pricing<small>Save 15% yearly</small></a>
+<a href="#faq">Questions</a>
 </nav>
+<div class="rt"><a class="login2" href="/app/">Log in</a><a class="btn pri" href="/app/#/subscription">Get started</a></div>
 </div>
 </header>
 
 <!-- HERO -->
-<section class="wrap" style="padding-top:72px;padding-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<p class="eyebrow">AI video production planning</p>
-<h1>Your Imagination. Brought to Life.</h1>
-<p class="lead" style="max-width:560px">Turn any idea into a cinematic AI video production plan. Evidix AI creates detailed storyboards, character descriptions, dialogue, and optimized prompts so you can bring your vision to life with AI video generators.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a class="btn pri" href="/app/#/subscription">Choose a Plan</a>
-<a class="btn sec2" href="#how">See How It Works</a>
+<section class="hero wrap">
+<div class="sidev" id="sidev" aria-hidden="true"></div>
+<div class="spark" id="spark" aria-hidden="true"></div><div class="cglow" id="cglow" aria-hidden="true"></div>
+<div class="hero-in">
+<span class="badge"><i class="dot"></i>Now rendering on the site with Seedance 2.5</span>
+<h1><span class="tw">T<svg class="hat" viewBox="0 0 90 76" aria-hidden="true"><use href="#hatS"/></svg></span>urn any idea into a <span class="grad">cinematic AI video.</span></h1>
+<p class="lead hero-lead">Describe it in plain words. Evidix AI writes the storyboard, characters, dialogue and prompts, then you render it right here. No prompt-writing skills needed.</p>
+<form class="pbox" id="pbox" autocomplete="off">
+<label for="pidea" class="sr">Describe your video idea</label>
+<textarea id="pidea" maxlength="2000" rows="3" placeholder="Describe your video idea..."></textarea>
+<div class="pbar">
+<div class="pchips" aria-label="What you can plan">
+<span>Seedance 2.5</span><span>4&ndash;15s clips</span><span>480p &middot; 720p</span><span>9:16 &middot; 16:9 &middot; 1:1</span>
 </div>
-<p style="margin:0;font-size:14px;color:var(--muted)">Plans start at $9.99 a month and include credits to render your video on the site. Cancel any time.</p>
+<button type="submit" class="btn pri go">Plan my video <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</form>
+<div class="ex" id="ex" aria-label="Try an example"><span class="mono">Try</span></div>
+<a class="how-link" href="#how">See how it works &darr;</a>
+<p class="fine">You'll pick a plan and sign in first. Plans from $9.99 a month &middot; Cancel any time</p>
+<ul class="trust">
+<li>Storyboards and scenes</li><li>Characters that stay consistent</li><li>Copy-ready prompts</li><li>In-site video rendering</li>
+</ul>
 </div>
 
+<div class="vstack" id="vstack" aria-label="Examples of the kinds of videos Evidix AI plans"></div>
+
+<div class="frame">
+<div class="frame-bar"><i></i><i></i><i></i><span>evidixai.com/app &middot; New project</span></div>
 <!-- demo -->
-<div style="flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:10px;position:relative"><div class="float f1" aria-hidden="true">&#10003; Characters locked</div><div class="float f2" aria-hidden="true">Part 1 &middot; 0&ndash;15s</div>
+<div class="demo-wrap" style="display:flex;flex-direction:column;gap:10px;position:relative"><div class="float f1" aria-hidden="true">&#10003; Characters locked</div><div class="float f2" aria-hidden="true">Part 1 &middot; 0&ndash;15s</div>
 <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 48px -28px rgba(59,130,246,.6)">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
 <span class="mono">From idea to plan</span><span class="sample">Sample output</span>
@@ -172,7 +441,32 @@ h2{background:linear-gradient(180deg,#FFFFFF 30%,#CFE3FF 100%);-webkit-backgroun
 </div>
 <p style="margin:0;font-size:13px;color:var(--muted);font-style:italic">A hand-written example of the kind of plan Evidix AI produces. This sample is not live output.</p>
 </div>
+</div>
 </section>
+
+<!-- MARQUEE -->
+<div class="bank" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><defs><linearGradient id="bkA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#E4ECFF"/><stop offset="1" stop-color="#9FB4E6" stop-opacity="0"/></linearGradient><linearGradient id="bkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D8FF" stop-opacity=".85"/><stop offset="1" stop-color="#7C8FD0" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 62C120 30 240 28 380 52C520 76 640 70 780 44C920 18 1060 22 1200 50C1300 70 1380 62 1440 48V140H0Z" fill="url(#bkB)"/>
+<path d="M0 84C140 58 280 52 430 72C580 92 700 88 840 66C980 44 1120 48 1260 70C1340 82 1400 82 1440 76V140H0Z" fill="url(#bkA)"/></svg></div>
+<section class="marq" aria-label="Who Evidix AI is for"><div class="marq-track" id="marq"></div></section>
+
+<!-- FILM REEL -->
+<section class="sec" style="padding-top:64px;display:flex;flex-direction:column;gap:30px" aria-label="Illustrated example frames">
+<div class="wrap" style="display:flex;flex-direction:column;gap:14px;max-width:1200px"><p class="eyebrow">Every idea becomes scenes</p><h2>See your video before you make it.</h2><p class="lead" style="max-width:640px">Evidix AI breaks an idea into scenes with camera moves, light and dialogue. These animated frames are illustrations of the kind of scenes it plans, not real renders.</p></div>
+<div class="reel" id="reel" aria-hidden="true"><div class="reel-row" id="reel1"></div><div class="reel-row r2" id="reel2"></div></div>
+</section>
+
+<!-- WHAT YOU CAN MAKE -->
+<section class="wrap sec" style="display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:14px;max-width:760px"><p class="eyebrow">What will you make?</p><h2>Ads, stories, UGC clips and short films. Planned in a minute.</h2></div>
+<div class="tiles">
+<div class="tile t1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v7M8 21h8"/></svg><h3>Product ads</h3><p>Luxury, punchy or playful. Scene-by-scene ads for any product.</p></div>
+<div class="tile t2"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Animated stories</h3><p>Characters, dialogue and settings that stay the same from shot to shot.</p></div>
+<div class="tile t3"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>UGC-style clips</h3><p>Vertical, handheld and natural, made for TikTok, Reels and Shorts.</p></div>
+<div class="tile t4"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg><h3>Short films</h3><p>Longer ideas split into connected parts you render one by one.</p></div>
+</div>
+</section>
+
 
 <!-- SHOWCASE (hidden until videos are added in the SHOWCASE list in the script) -->
 <section id="showcase" class="wrap sec" hidden style="display:flex;flex-direction:column;gap:32px">
@@ -186,12 +480,18 @@ h2{background:linear-gradient(180deg,#FFFFFF 30%,#CFE3FF 100%);-webkit-backgroun
 <p class="eyebrow">How it works</p>
 <h2>From a rough idea to a plan you can generate from.</h2>
 </div>
-<div class="grid g3">
-<div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="mono">Step 1</span><h3>Describe Your Idea</h3><p style="margin:0;color:var(--muted);line-height:1.6">Tell Evidix AI what you want to create, whether it's a commercial, animated story, product advertisement, or cinematic short film.</p></div>
-<div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="mono">Step 2</span><h3>Let AI Build Your Video Plan</h3><p style="margin:0;color:var(--muted);line-height:1.6">Evidix AI develops the storyline, scenes, characters, dialogue, camera directions, and generation prompts.</p></div>
-<div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="mono">Step 3</span><h3>Bring Your Video to Life</h3><p style="margin:0;color:var(--muted);line-height:1.6">Copy the optimized prompts into Higgsfield or another supported video generator.</p></div>
+<div class="pipe" id="pipe" aria-label="How it flows">
+<div class="pn" style="--dl:.2s"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></b>Your idea</div>
+<div class="pn" style="--dl:.9s"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></b>Storyboard</div>
+<div class="pn" style="--dl:1.6s"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg></b>Prompts</div>
+<div class="pn" style="--dl:2.3s"><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></b>Your video</div>
 </div>
-<div style="background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;padding:16px 20px;font-size:15px;color:var(--muted);max-width:760px"><b style="color:var(--ink)">Where the video gets made.</b> Evidix AI creates the plan and prompts. Finished videos are generated on the external platform you choose, using your own account there.</div>
+<div class="grid g3">
+<div class="card step" style="display:flex;flex-direction:column;gap:12px"><span class="num">1</span><h3>Describe Your Idea</h3><p style="margin:0;color:var(--muted);line-height:1.6">Tell Evidix AI what you want to create, whether it's a commercial, animated story, product advertisement, or cinematic short film.</p></div>
+<div class="card step" style="display:flex;flex-direction:column;gap:12px"><span class="num">2</span><h3>Let AI Build Your Video Plan</h3><p style="margin:0;color:var(--muted);line-height:1.6">Evidix AI develops the storyline, scenes, characters, dialogue, camera directions, and generation prompts.</p></div>
+<div class="card step" style="display:flex;flex-direction:column;gap:12px"><span class="num">3</span><h3>Bring Your Video to Life</h3><p style="margin:0;color:var(--muted);line-height:1.6">Render each part on the site with Seedance 2.5, or copy the optimized prompts into any video generator you like.</p></div>
+</div>
+<div style="background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;padding:16px 20px;font-size:15px;color:var(--muted);max-width:760px"><b style="color:var(--ink)">Plan and render in one place.</b> Evidix AI creates the plan and prompts. On a paid plan you can render each part on the site with Seedance 2.5, paid for with your credits. You can also copy the prompts into another video generator.</div>
 </div></section>
 
 <!-- PROMPT MAKEOVER -->
@@ -292,18 +592,19 @@ h2{background:linear-gradient(180deg,#FFFFFF 30%,#CFE3FF 100%);-webkit-backgroun
 </div></section>
 
 <!-- START -->
-<section id="start" class="wrap" style="padding-top:84px;padding-bottom:88px">
-<div style="background:radial-gradient(900px 300px at 80% 0%,rgba(59,130,246,.35),transparent 60%),var(--panel);border:1px solid var(--line2);border-radius:22px;padding:56px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
-<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<h2 style="font-size:clamp(34px,4.8vw,58px)">Plan your first video today.</h2>
-<p style="margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:560px">Pick a plan, describe your idea, and get a copy-ready production plan in about a minute.</p>
+<section id="start" class="wrap" style="padding-top:84px;padding-bottom:96px">
+<div class="cta">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;position:relative">
+<h2 style="font-size:clamp(34px,4.8vw,58px)">Your next video starts with one idea.</h2>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#DCE8FF;max-width:560px">Pick a plan, describe your idea, and get a copy-ready production plan in about a minute. Render it on the site when you are ready.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;flex:1 1 320px">
-<a class="btn pri" style="min-height:56px;font-size:17px;padding:0 32px" href="/app/#/subscription">Choose a Plan</a>
-<p style="margin:0;font-size:14px;color:var(--muted);max-width:380px">No card needed to start.</p>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;flex:1 1 280px;position:relative">
+<a class="btn big cta-btn" href="/app/#/subscription">Start creating</a>
+<p style="margin:0;font-size:14px;color:#C7D8F7;max-width:380px">Plans from $9.99 a month. Cancel any time.</p>
 </div>
 </div>
 </section>
+
 
 <!-- FOOTER -->
 <footer style="border-top:1px solid var(--line)">
@@ -420,6 +721,151 @@ h2{background:linear-gradient(180deg,#FFFFFF 30%,#CFE3FF 100%);-webkit-backgroun
     return '<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + f[2] + '</svg></div><h3 style="font-size:22px">' + esc(f[0]) + '</h3><p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">' + esc(f[1]) + '</p></div>';
   }).join('');
 
+    /* Hero prompt box: keep the idea so the app can pre-fill it after sign-in */
+  (function () {
+    var ta = el('pidea'), form = el('pbox'), ex = el('ex');
+    if (!ta || !form) return;
+    ex.insertAdjacentHTML('beforeend', Object.keys(DEMOS).map(function (k) {
+      var lab = { ad: 'Product ad', story: 'Animated story', ugc: 'UGC clip' }[k];
+      return '<button type="button" data-k="' + k + '">' + lab + '</button>';
+    }).join(''));
+    ex.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ta.value = DEMOS[b.dataset.k].idea; ta.focus(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = ta.value.trim();
+      try { if (v) localStorage.setItem('evidix_idea', v.slice(0, 2000)); } catch (err) {}
+      location.href = '/app/';
+    });
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+  })();
+    /* ---------- Motion layer ---------- */
+  (function () {
+    var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero = document.querySelector('.hero');
+
+    /* scroll progress bar */
+    var prog = el('prog'), tick = false;
+    function onScroll() { if (tick) return; tick = true; requestAnimationFrame(function () { var h = document.documentElement.scrollHeight - innerHeight; prog.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%'; tick = false; }); }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    /* pipeline lights up when seen */
+    var pipe = el('pipe');
+    if (pipe && 'IntersectionObserver' in window) {
+      var pio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { pipe.classList.add('run'); pio.unobserve(pipe); } }); }, { threshold: 0.4 });
+      pio.observe(pipe);
+    } else if (pipe) { pipe.classList.add('run'); }
+
+    /* film reel: illustrated frames, built once and repeated for a seamless loop */
+    var G = function (id, a, b) { return '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="230" height="288" fill="url(#' + id + ')"/>'; };
+    var drops = ''; for (var d = 0; d < 16; d++) { drops += '<rect class="rain" x="' + (8 + d * 14) + '" y="' + ((d * 37) % 120) + '" width="1.6" height="22" rx="1" fill="#7DD3FC" opacity=".55" style="animation-delay:-' + ((d * 0.17) % 0.9).toFixed(2) + 's;animation-duration:' + (0.7 + (d % 4) * 0.12).toFixed(2) + 's"/>'; }
+    var bars = ''; [60, 95, 75, 120, 90].forEach(function (h, k) { bars += '<rect class="bar" x="' + (70 + k * 20) + '" y="' + (200 - h) + '" width="12" height="' + h + '" rx="4" fill="#fff" opacity="' + (0.55 + k * 0.08) + '" style="animation-delay:-' + (k * 0.4) + 's"/>'; });
+    var stars = ''; for (var t = 0; t < 14; t++) { stars += '<circle class="twk" cx="' + ((t * 53) % 220 + 6) + '" cy="' + ((t * 29) % 130 + 8) + '" r="' + (1 + (t % 3) * 0.5) + '" fill="#fff" style="animation-delay:-' + (t * 0.23).toFixed(2) + 's"/>'; }
+    var FR = [
+      ['Product ad', 'Macro push-in', G('g1', '#0E3A4A', '#060B14') + '<ellipse cx="115" cy="250" rx="70" ry="10" fill="#000" opacity=".5"/><rect x="92" y="96" width="46" height="150" rx="16" fill="#1E2B3A"/><rect x="101" y="74" width="28" height="26" rx="7" fill="#2A3A4D"/><rect x="92" y="96" width="46" height="150" rx="16" fill="none" stroke="#5EEAD4" stroke-opacity=".4"/><g style="clip-path:inset(96px 90px 42px 92px round 16px)"><rect class="sweepL" x="40" y="80" width="40" height="190" fill="#fff" opacity=".28" transform="skewX(-14)"/></g><circle cx="108" cy="150" r="3" fill="#7DD3FC"/><circle cx="124" cy="176" r="2.4" fill="#7DD3FC"/><circle cx="112" cy="206" r="2.8" fill="#7DD3FC"/>'],
+      ['Animated story', 'Wide, low angle', G('g2', '#3B0F5E', '#0B1430') + '<rect y="236" width="230" height="52" fill="#120A26"/><rect x="0" y="236" width="230" height="3" fill="#F472B6" opacity=".7"/>' + drops + '<line x1="116" y1="112" x2="116" y2="96" stroke="#CBD5E1" stroke-width="3"/><circle cx="116" cy="93" r="5" fill="#F472B6"/><rect x="88" y="112" width="56" height="44" rx="14" fill="#C2662D"/><g class="blinkE"><circle cx="104" cy="132" r="7" fill="#7DD3FC"/><circle cx="128" cy="132" r="7" fill="#7DD3FC"/></g><rect x="92" y="158" width="48" height="50" rx="12" fill="#A5521F"/><rect x="98" y="208" width="12" height="30" rx="5" fill="#7C3A14"/><rect x="122" y="208" width="12" height="30" rx="5" fill="#7C3A14"/>'],
+      ['UGC clip', 'Selfie, handheld', G('g3', '#DB2777', '#F97316') + '<rect x="58" y="40" width="114" height="210" rx="22" fill="#12081F"/><rect x="66" y="54" width="98" height="182" rx="14" fill="#1E1235"/><circle cx="115" cy="82" r="14" fill="#F9A8D4"/><rect x="82" y="104" width="66" height="8" rx="4" fill="#fff" opacity=".6"/>' + bars.replace(/y="(\d+)"/g, function (m, y) { return 'y="' + (+y + 16) + '"'; }) + '<circle cx="176" cy="64" r="5" fill="#fff" opacity=".9"/>'],
+      ['Short film', 'Locked-off hero', G('g4', '#0B1B3F', '#0A0F1F') + stars + '<circle cx="190" cy="40" r="14" fill="#FEF3C7"/><path d="M0 250 Q58 230 115 250 T230 250 V288 H0z" fill="#0B2A52"/><path d="M0 266 Q58 248 115 266 T230 266 V288 H0z" fill="#0E3A6B" opacity=".9"/><path d="M104 250 L110 120 H130 L136 250z" fill="#E2E8F0"/><rect x="108" y="150" width="24" height="14" fill="#F43F5E"/><rect x="108" y="190" width="24" height="14" fill="#F43F5E"/><rect x="106" y="104" width="28" height="18" rx="3" fill="#FDE68A"/><g class="beam"><path d="M120 112 L420 70 L420 154z" fill="#FDE68A" opacity=".28"/></g>'],
+      ['Fantasy', 'Slow orbit', G('g5', '#1E1B4B', '#050913') + stars + '<circle cx="120" cy="130" r="46" fill="#7C3AED"/><circle cx="104" cy="116" r="46" fill="#A78BFA" opacity=".35"/><ellipse cx="120" cy="130" rx="86" ry="20" fill="none" stroke="#F0ABFC" stroke-width="3" opacity=".8" transform="rotate(-18 120 130)"/><g class="orbit"><circle cx="206" cy="130" r="8" fill="#67E8F9"/></g>'],
+      ['Travel ad', 'Tracking shot', G('g6', '#F97316', '#7C2D12') + '<g class="sun"><circle cx="115" cy="150" r="46" fill="#FDE68A"/></g><path d="M0 220 L60 150 L110 205 L160 140 L230 220 V288 H0z" fill="#7C2D12"/><path d="M0 250 L70 196 L130 244 L190 190 L230 226 V288 H0z" fill="#431407"/>']
+    ];
+    function frameHTML(f) { return '<div class="fr"><svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg><span class="rec">REC</span><span class="tag"><span>' + f[0] + '</span><span style="opacity:.75">' + f[1] + '</span></span></div>'; }
+    var rowA = FR.map(frameHTML).join(''), rowB = FR.slice().reverse().map(frameHTML).join('');
+    el('reel1').innerHTML = rowA + rowA; el('reel2').innerHTML = rowB + rowB;
+
+    /* Side cards. To use real clips, list them here in order: left-top, left-bottom, right-top, right-bottom. */
+    var SIDE_CLIPS = ['clips/supercar.mp4', null, null, null];
+    (function () {
+      var sv = el('sidev'); if (!sv) return;
+      var pick = [3, 5, 4, 1], out = '';
+      pick.forEach(function (fi, k) {
+        var f = FR[fi], src = SIDE_CLIPS[k];
+        var inner = src ? '<video src="' + src + '" autoplay muted loop playsinline preload="metadata"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
+        out += '<a class="vc s' + (k + 1) + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + f[0] + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
+      });
+      sv.innerHTML = out; sv.querySelectorAll('video').forEach(function (v) { v.playbackRate = 1.25; });
+    })();
+
+    /* Floating video trio. To use real clips, list them here, e.g. ['/clips/sprint.mp4','/clips/street.mp4','/clips/idea.mp4']. Empty slots show animated illustrations. */
+    var HERO_CLIPS = [null, 'clips/sprint.mp4', null];
+    (function () {
+      var vs = el('vstack'); if (!vs) return;
+      var pick = [0, 1, 2], cls = ['c1', 'c2', 'c3'], out = '';
+      pick.forEach(function (fi, k) {
+        var f = FR[fi], src = HERO_CLIPS[k];
+        var inner = src ? '<video src="' + src + '" autoplay muted loop playsinline preload="metadata"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
+        out += '<a class="vc ' + cls[k] + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + f[0] + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
+      });
+      vs.innerHTML = out; vs.querySelectorAll('video').forEach(function (v) { v.playbackRate = 1.25; });
+    })();
+
+
+    /* Snowfall under the top bar. Falls downward, drifts slightly, wraps around. */
+    (function () {
+      var c = document.getElementById('snow'); if (!c || RM) return;
+      var x = c.getContext('2d'), W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2), topY = 76;
+      function size() {
+        var hd = document.querySelector('#top>header'); topY = hd ? hd.offsetHeight : 76;
+        W = window.innerWidth; H = window.innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.round(Math.min(150, Math.max(50, W / 11)));
+        while (flakes.length < n) flakes.push(mk(true));
+        flakes.length = n;
+      }
+      function mk(any) { var r = 1 + Math.random() * 3.2; return { x: Math.random() * W, y: any ? topY + Math.random() * (H - topY) : topY, r: r, v: 0.16 + r * 0.085, ph: Math.random() * 6.28, sw: 0.4 + Math.random() * 0.9, o: 0.45 + Math.random() * 0.5 }; }
+      var t = 0, vis = true;
+      document.addEventListener('visibilitychange', function () { vis = !document.hidden; if (vis) requestAnimationFrame(tick); });
+      function tick() {
+        if (!vis) return; t += 0.016; x.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i]; f.y += f.v; f.x += Math.sin(t * f.sw + f.ph) * 0.22;
+          if (f.y > H + 6) { flakes[i] = mk(false); flakes[i].y = topY - 4; continue; }
+          if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+          var fade = Math.min(1, Math.max(0, (f.y - topY) / 24));
+          x.globalAlpha = f.o * fade; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fillStyle = '#fff'; x.shadowColor = 'rgba(190,215,255,.9)'; x.shadowBlur = f.r * 2.2; x.fill();
+        }
+        x.globalAlpha = 1; requestAnimationFrame(tick);
+      }
+      size(); window.addEventListener('resize', size); requestAnimationFrame(tick);
+    })();
+    if (RM || !hero) return;
+
+    /* sparkles */
+    var sp = el('spark'), n = innerWidth < 700 ? 14 : 30, html = '';
+    for (var i = 0; i < n; i++) { var sz = 2 + Math.random() * 4; html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (10 + Math.random() * 85).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--d:' + (5 + Math.random() * 6).toFixed(1) + 's;--l:-' + (Math.random() * 9).toFixed(1) + 's"></i>'; }
+    sp.innerHTML = html;
+
+    /* light that follows the pointer */
+    var cg = el('cglow');
+    hero.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var r = hero.getBoundingClientRect(); cg.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)'; });
+
+    /* typing placeholder in the prompt box */
+    var ta = el('pidea'), IDEAS = ['A 15-second cinematic ad for a matte-black water bottle...', 'An animated story about a shy robot who finds a lost kitten...', 'A UGC-style clip of a student showing a budgeting app...', 'A short film about a lighthouse keeper and a storm...', 'A travel ad that chases the sunrise across the mountains...'], ii = 0, ci = 0, del = false;
+    (function type() {
+      if (document.activeElement === ta || ta.value) { setTimeout(type, 600); return; }
+      var full = IDEAS[ii];
+      ci += del ? -2 : 1;
+      ta.placeholder = full.slice(0, Math.max(0, ci)) + (ci % 2 ? '' : '|');
+      var wait = del ? 18 : 38;
+      if (!del && ci >= full.length) { del = true; wait = 1700; }
+      else if (del && ci <= 0) { del = false; ii = (ii + 1) % IDEAS.length; wait = 350; }
+      setTimeout(type, wait);
+    })();
+
+    /* demo window plays by itself until the visitor touches it */
+    var tabs = document.querySelectorAll('#demo-tabs .tab'), demoEl = el('demo-tabs'), touched = false, inView = false, cur = 0;
+    ['pointerdown', 'keydown'].forEach(function (ev) { demoEl.addEventListener(ev, function (e) { if (e.isTrusted) touched = true; }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.35 }).observe(demoEl);
+    setInterval(function () { if (touched || !inView || document.hidden) return; cur = (cur + 1) % tabs.length; tabs[cur].click(); }, 9500);
+
+    /* 3D tilt on the colorful tiles (mouse only) */
+    if (matchMedia('(hover:hover)').matches) {
+      document.querySelectorAll('.tile').forEach(function (t) {
+        t.classList.add('tilt');
+        t.addEventListener('pointermove', function (e) { var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; t.style.transform = 'perspective(700px) rotateY(' + (x * 12).toFixed(1) + 'deg) rotateX(' + (-y * 12).toFixed(1) + 'deg) translateY(-5px)'; });
+        t.addEventListener('pointerleave', function () { t.style.transform = ''; });
+      });
+    }
+  })();
+  (function(){var m=el('marq');if(m){var h=AUDIENCE.map(function(a){return '<span>'+esc(a)+'</span>';}).join('');m.innerHTML=h+h;}})();
   el('audience').innerHTML = AUDIENCE.map(function (a) {
     return '<span style="padding:10px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.05);font-size:15px">' + esc(a) + '</span>';
   }).join('');
