@@ -131,6 +131,33 @@ a.card:hover{border-color:#A78BFA;box-shadow:0 18px 40px -24px rgba(139,92,246,.
   .card{padding:20px;border-radius:20px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* progress overlay */
+#gwait{position:fixed;inset:0;z-index:200;background:rgba(7,4,15,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+#gwait .box{width:100%;max-width:520px;text-align:center;display:flex;flex-direction:column;gap:22px;align-items:center}
+#gwait .orb{width:96px;height:96px;border-radius:50%;background:conic-gradient(from 0deg,#8B5CF6,#EC4899,#22D3EE,#8B5CF6);animation:sp 1.6s linear infinite;display:flex;align-items:center;justify-content:center}
+#gwait .orb i{width:76px;height:76px;border-radius:50%;background:#07040F;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:34px;animation:sp 1.6s linear infinite reverse}
+#gwait h2{font-size:28px}
+#gwait .stp{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left}
+#gwait .stp div{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:17px;color:var(--muted);transition:all .4s}
+#gwait .stp div b{width:28px;height:28px;border-radius:50%;border:2px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+#gwait .stp div.on{color:#fff;border-color:#A78BFA;background:rgba(139,92,246,.18)}
+#gwait .stp div.on b{border-color:#F9A8D4;animation:pl 1.2s ease-in-out infinite}
+#gwait .stp div.done{color:#fff}
+#gwait .stp div.done b{background:var(--g);border-color:transparent}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(244,114,182,.22)}}
+#gwait .pbar{width:100%;height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+#gwait .pbar i{display:block;height:12px;width:3%;background:var(--g);border-radius:8px;transition:width 1s linear}
+#gwait .tm{font-size:16px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){#gwait .orb,#gwait .orb i{animation-duration:4s}}
+
+.rw{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;border:1px solid #A78BFA;background:rgba(139,92,246,.14);font-size:16px;color:#fff}
+.rw .t{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px}
+.rw .o{width:28px;height:28px;border-radius:50%;background:conic-gradient(#8B5CF6,#EC4899,#22D3EE,#8B5CF6);animation:sp 1.4s linear infinite;flex:none;-webkit-mask:radial-gradient(circle 8px,transparent 98%,#000 100%);mask:radial-gradient(circle 8px,transparent 98%,#000 100%)}
+.rw .ib{height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.rw .ib i{position:absolute;top:0;bottom:0;width:35%;background:var(--g);border-radius:6px;animation:ind 1.6s ease-in-out infinite}
+@keyframes ind{0%{left:-35%}100%{left:100%}}
+.rw small{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -297,15 +324,34 @@ a.card:hover{border-color:#A78BFA;box-shadow:0 18px 40px -24px rgba(139,92,246,.
   function keepScroll(fn) { var y = window.scrollY; fn(); window.scrollTo(0, y); }
   function mountGenerator(host) { genHost = host; rerenderGen(); }
 
+  var wt = null;
+  function waitScreen(on) {
+    var el = document.getElementById('gwait');
+    if (!on) { if (wt) { clearInterval(wt); wt = null; } if (el) el.remove(); return; }
+    if (el) return;
+    var steps = ['Reading your idea', 'Writing the story and scenes', 'Designing your characters', 'Writing your copy-and-paste prompts', 'Checking everything fits together'];
+    var at = [0, 18, 40, 65, 90], t0 = Date.now(), total = 120;
+    el = document.createElement('div'); el.id = 'gwait'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    el.innerHTML = '<div class="box"><div class="orb" aria-hidden="true"><i>🎬</i></div><h2>We are building your video plan</h2><p class="tm" style="margin:0">This usually takes 1 to 2 minutes. It is working, so please keep this page open.</p><div class="pbar"><i></i></div><div class="stp">' + steps.map(function (t, i) { return '<div><b>' + (i + 1) + '</b><span>' + t + '</span></div>'; }).join('') + '</div><p class="tm" id="gwt" style="margin:0">Starting...</p></div>';
+    document.body.appendChild(el);
+    function tick() {
+      var sec = Math.floor((Date.now() - t0) / 1000), cur = 0;
+      at.forEach(function (a, i) { if (sec >= a) cur = i; });
+      el.querySelectorAll('.stp div').forEach(function (d, i) { d.className = i < cur ? 'done' : i === cur ? 'on' : ''; var b = d.querySelector('b'); b.textContent = i < cur ? '✓' : (i + 1); });
+      var pct = Math.min(95, 3 + sec / total * 92); el.querySelector('.pbar i').style.width = pct + '%';
+      el.querySelector('#gwt').textContent = sec < total ? 'Working for ' + sec + ' seconds...' : 'Still working. Longer ideas take a bit more time, thank you for waiting. (' + sec + 's)';
+    }
+    tick(); wt = setInterval(tick, 1000);
+  }
   function generate() {
     var err = $('#ge'), btn = $('#gen');
     form.idea = $('#idea').value;
     if (form.idea.trim().length < 10) { err.textContent = 'Please describe your idea in a sentence or two (at least 10 characters).'; return; }
     if (form.duration < 5 || form.duration > 60) { err.textContent = 'Duration must be between 5 and 60 seconds.'; return; }
-    err.textContent = ''; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Building your plan. This takes 1 to 2 minutes, so please keep this page open...';
+    err.textContent = ''; btn.disabled = true; waitScreen(true);
     api('generate', { settings: { idea: form.idea.trim(), style: form.style, duration: form.duration, aspect: form.aspect, mood: form.mood, audio: form.audio, detail: form.detail, generator: 'Higgsfield' } })
-      .then(function (r) { form.idea = ''; try { localStorage.removeItem('evidix_idea'); } catch (e) {} return refreshMe().then(function () { location.hash = '#/project/' + r.projectId; }); })
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'Make my video plan · ' + C().plan + ' credits'; err.textContent = e.message; if (e.status === 429 || e.status === 402) refreshMe(); });
+      .then(function (r) { form.idea = ''; try { localStorage.removeItem('evidix_idea'); } catch (e) {} return refreshMe().then(function () { waitScreen(false); location.hash = '#/project/' + r.projectId; }); })
+      .catch(function (e) { waitScreen(false); btn.disabled = false; btn.textContent = 'Make my video plan · ' + C().plan + ' credits'; err.textContent = e.message; if (e.status === 429 || e.status === 402) refreshMe(); });
   }
 
   /* ---------- views ---------- */
@@ -358,12 +404,18 @@ a.card:hover{border-color:#A78BFA;box-shadow:0 18px 40px -24px rgba(139,92,246,.
     if (r.status === 'completed' && r.videoUrl && /^https:\/\//.test(r.videoUrl)) return '<video controls playsinline preload="metadata" src="' + esc(r.videoUrl) + '" style="width:100%;max-width:480px;border-radius:10px;display:block"></video><a class="btn ghost sm" style="margin-top:8px" href="' + esc(r.videoUrl) + '" target="_blank" rel="noopener">Open or download</a>';
     if (r.status === 'completed') return 'Finished, but no video link came back.';
     if (r.status === 'failed' || r.status === 'nsfw' || r.status === 'canceled') return esc(r.error || 'The render failed.') + ' Your credits were returned.';
-    return 'Rendering ' + r.resolution + ', ' + r.duration + 's. This usually takes a few minutes. You can leave this page and come back.';
+    return '<div class="rw"><div class="t"><span class="o"></span>Your video is being made</div><div class="ib"><i></i></div><div>It is working. This usually takes <b>3 to 5 minutes</b> (' + r.resolution + ', ' + r.duration + ' seconds).</div><small>Time so far: <span class="rel">0:00</span>. You can leave this page and come back. Your video will be waiting here.</small></div>';
   }
   function rEntry(list, r) {
     var el = document.createElement('div'); el.style.cssText = 'margin-top:10px;font-size:13px';
     list.insertBefore(el, list.firstChild); el.innerHTML = rHtml(r);
     if (rDone(r.status)) return;
+    var rt0 = r.created_at ? new Date(r.created_at).getTime() : Date.now(); if (!(rt0 > 0) || rt0 > Date.now()) rt0 = Date.now();
+    var clk = setInterval(function () {
+      if (!document.body.contains(el)) { clearInterval(clk); return; }
+      var x = el.querySelector('.rel'); if (!x) { if (rDone(r.status)) clearInterval(clk); return; }
+      var sec = Math.max(0, Math.floor((Date.now() - rt0) / 1000)); x.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    }, 1000);
     var tick = setInterval(function () {
       if (!document.body.contains(el)) { clearInterval(tick); return; }
       api('render?id=' + encodeURIComponent(r.id)).then(function (j) {
