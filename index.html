@@ -363,6 +363,10 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
 
 @media (max-width:820px){.brand2{font-size:21px;white-space:nowrap;gap:8px}.brand2 img{width:26px;height:26px}.login2{font-size:16px;white-space:nowrap}.rt{gap:12px}.rt .btn{white-space:nowrap;padding:0 16px;min-height:42px;font-size:15px}.nav2{padding-top:12px;padding-bottom:22px;gap:8px}}
 @media (max-width:400px){.brand2{font-size:19px}.rt .btn{padding:0 13px;font-size:14px}.login2{font-size:15px}.rt{gap:9px}}
+.reel-row{animation-duration:70s}
+.fr.vf{width:230px;aspect-ratio:9/16;background:#0A1024}
+.fr.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.fr.vf{width:180px}.reel-row{animation-duration:55s}}
 </style>
 </head>
 <body>
@@ -467,9 +471,9 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
 <section class="marq" aria-label="Who Evidix AI is for"><div class="marq-track" id="marq"></div></section>
 
 <!-- FILM REEL -->
-<section class="sec" style="padding-top:64px;display:flex;flex-direction:column;gap:30px" aria-label="Illustrated example frames">
-<div class="wrap" style="display:flex;flex-direction:column;gap:14px;max-width:1200px"><p class="eyebrow">Every idea becomes scenes</p><h2>See your video before you make it.</h2><p class="lead" style="max-width:640px">Evidix AI breaks an idea into scenes with camera moves, light and dialogue. These animated frames are illustrations of the kind of scenes it plans, not real renders.</p></div>
-<div class="reel" id="reel" aria-hidden="true"><div class="reel-row" id="reel1"></div><div class="reel-row r2" id="reel2"></div></div>
+<section class="sec" style="padding-top:64px;display:flex;flex-direction:column;gap:30px" aria-label="Example videos">
+<div class="wrap" style="display:flex;flex-direction:column;gap:14px;max-width:1200px"><p class="eyebrow">Every idea becomes scenes</p><h2>See your video before you make it.</h2><p class="lead" style="max-width:640px">Evidix AI breaks an idea into scenes with camera moves, light and dialogue. These are example clips of the kind of videos you can make from an Evidix AI plan.</p></div>
+<div class="reel" id="reel"><div class="reel-row" id="reel1"></div></div>
 </section>
 
 <!-- WHAT YOU CAN MAKE -->
@@ -785,8 +789,12 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
       ['Travel ad', 'Tracking shot', G('g6', '#F97316', '#7C2D12') + '<g class="sun"><circle cx="115" cy="150" r="46" fill="#FDE68A"/></g><path d="M0 220 L60 150 L110 205 L160 140 L230 220 V288 H0z" fill="#7C2D12"/><path d="M0 250 L70 196 L130 244 L190 190 L230 226 V288 H0z" fill="#431407"/>']
     ];
     function frameHTML(f) { return '<div class="fr"><svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg><span class="rec">REC</span><span class="tag"><span>' + f[0] + '</span><span style="opacity:.75">' + f[1] + '</span></span></div>'; }
-    var rowA = FR.map(frameHTML).join(''), rowB = FR.slice().reverse().map(frameHTML).join('');
-    el('reel1').innerHTML = rowA + rowA; el('reel2').innerHTML = rowB + rowB;
+    var REEL = [['clips/bikefix','Helping a kid'],['clips/sprint','Animated story'],['clips/ferrari','Sunset drift'],['clips/helping','Helping a stranger'],['clips/opening','Grand opening'],['clips/citydrive','City drive'],['clips/truck','Truck jump'],['clips/supercar','Morning drive']];
+    function vframe(c) { return '<div class="fr vf"><video muted loop playsinline preload="none" poster="' + c[0] + '.jpg" data-src="' + c[0] + '.mp4" aria-label="' + c[1] + ' example clip"></video><span class="tag"><span>' + c[1] + '</span></span></div>'; }
+    var rowV = REEL.map(vframe).join('');
+    el('reel1').innerHTML = rowV + rowV;
+    var vio = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.muted = true; v.playbackRate = 1.15; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); } }); }, { rootMargin: '120px' }) : null;
+    document.querySelectorAll('#reel1 video').forEach(function (v) { if (vio) vio.observe(v); else { v.src = v.dataset.src; v.play && v.play().catch(function () {}); } });
 
     /* Side cards. To use real clips, list them here in order: left-top, left-bottom, right-top, right-bottom. */
     var SIDE_CLIPS = ['clips/ferrari.mp4', 'clips/helping.mp4', 'clips/citydrive.mp4', 'clips/truck.mp4'];
