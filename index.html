@@ -789,27 +789,29 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
     el('reel1').innerHTML = rowA + rowA; el('reel2').innerHTML = rowB + rowB;
 
     /* Side cards. To use real clips, list them here in order: left-top, left-bottom, right-top, right-bottom. */
-    var SIDE_CLIPS = ['clips/supercar.mp4', null, null, null];
+    var SIDE_CLIPS = ['clips/supercar.mp4', 'clips/helping.mp4', 'clips/citydrive.mp4', null];
+    var SIDE_LABELS = ['Morning drive', 'Helping a stranger', 'City drive', null];
     (function () {
       var sv = el('sidev'); if (!sv) return;
       var pick = [3, 5, 4, 1], out = '';
       pick.forEach(function (fi, k) {
         var f = FR[fi], src = SIDE_CLIPS[k];
         var inner = src ? '<video src="' + src + '" poster="' + src.replace('.mp4', '.jpg') + '" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
-        out += '<a class="vc s' + (k + 1) + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + f[0] + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
+        out += '<a class="vc s' + (k + 1) + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + (src && SIDE_LABELS[k] ? SIDE_LABELS[k] : f[0]) + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
       });
       sv.innerHTML = out; sv.querySelectorAll('video').forEach(function (v) { v.muted = true; v.playbackRate = 1.25; var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); });
     })();
 
     /* Floating video trio. To use real clips, list them here, e.g. ['/clips/sprint.mp4','/clips/street.mp4','/clips/idea.mp4']. Empty slots show animated illustrations. */
-    var HERO_CLIPS = [null, 'clips/sprint.mp4', null];
+    var HERO_CLIPS = ['clips/bikefix.mp4', 'clips/sprint.mp4', null];
+    var HERO_LABELS = ['Helping a kid', 'Animated story', null];
     (function () {
       var vs = el('vstack'); if (!vs) return;
       var pick = [0, 1, 2], cls = ['c1', 'c2', 'c3'], out = '';
       pick.forEach(function (fi, k) {
         var f = FR[fi], src = HERO_CLIPS[k];
         var inner = src ? '<video src="' + src + '" poster="' + src.replace('.mp4', '.jpg') + '" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>' : '<svg viewBox="0 0 230 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + f[2] + '</svg>';
-        out += '<a class="vc ' + cls[k] + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + f[0] + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
+        out += '<a class="vc ' + cls[k] + '" href="/app/#/subscription" aria-label="Make a video like this">' + inner + '<span class="rec">REC</span><span class="tag">' + (src && HERO_LABELS[k] ? HERO_LABELS[k] : f[0]) + (src ? '' : ' &middot; illustration') + '</span><span class="go2">Make one like this &rarr;</span></a>';
       });
       vs.innerHTML = out; vs.querySelectorAll('video').forEach(function (v) { v.muted = true; v.playbackRate = 1.25; var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); });
     })();
