@@ -789,8 +789,8 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
     el('reel1').innerHTML = rowA + rowA; el('reel2').innerHTML = rowB + rowB;
 
     /* Side cards. To use real clips, list them here in order: left-top, left-bottom, right-top, right-bottom. */
-    var SIDE_CLIPS = ['clips/supercar.mp4', 'clips/helping.mp4', 'clips/citydrive.mp4', null];
-    var SIDE_LABELS = ['Morning drive', 'Helping a stranger', 'City drive', null];
+    var SIDE_CLIPS = ['clips/ferrari.mp4', 'clips/helping.mp4', 'clips/citydrive.mp4', 'clips/truck.mp4'];
+    var SIDE_LABELS = ['Sunset drift', 'Helping a stranger', 'City drive', 'Truck jump'];
     (function () {
       var sv = el('sidev'); if (!sv) return;
       var pick = [3, 5, 4, 1], out = '';
@@ -803,8 +803,8 @@ h1 .tw .hat{width:.74em;height:.62em;left:-.24em;top:-.42em;transform:rotate(-16
     })();
 
     /* Floating video trio. To use real clips, list them here, e.g. ['/clips/sprint.mp4','/clips/street.mp4','/clips/idea.mp4']. Empty slots show animated illustrations. */
-    var HERO_CLIPS = ['clips/bikefix.mp4', 'clips/sprint.mp4', null];
-    var HERO_LABELS = ['Helping a kid', 'Animated story', null];
+    var HERO_CLIPS = ['clips/bikefix.mp4', 'clips/sprint.mp4', 'clips/opening.mp4'];
+    var HERO_LABELS = ['Helping a kid', 'Animated story', 'Grand opening'];
     (function () {
       var vs = el('vstack'); if (!vs) return;
       var pick = [0, 1, 2], cls = ['c1', 'c2', 'c3'], out = '';
